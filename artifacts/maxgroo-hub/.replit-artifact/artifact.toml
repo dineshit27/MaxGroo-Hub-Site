@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "MaxGroo Hub"
+version = "1.0.0"
+id = "artifacts/maxgroo-hub"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22819
+
+[services.development]
+run = "pnpm --filter @workspace/maxgroo-hub run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/maxgroo-hub", "run", "build" ]
+publicDir = "artifacts/maxgroo-hub/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22819"
+BASE_PATH = "/"
